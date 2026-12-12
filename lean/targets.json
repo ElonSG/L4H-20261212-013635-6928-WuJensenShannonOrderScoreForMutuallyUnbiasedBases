@@ -28,11 +28,11 @@
         "authors": [
           "Shengjun Wu"
         ],
-        "locator": "Section Three, subsection A, paragraph before Remark One on printed page Six, conjecturing equality on the left of Equation Eight. Theorem Three, part A, states the bound on printed page Five. Section Eight, closing discussion of open problems on printed page Fifteen, specifying dimension at least three.",
+        "locator": "Section Two, subsection D, paragraph before Remark One on printed page Six, conjecturing equality on the left of Equation Eight. Theorem Three, part A, states the bound on printed page Five. Section Eight, closing discussion of open problems on printed page Fifteen, specifying dimension at least three.",
         "path": "README.md",
         "prior_credit": "Wu proved the lower bound using an eigenstate, gave a strict upper bound, and established equality in dimension two. He reported numerical agreement to eight digits for Fourier pairs in dimensions three, four, and five. The proof of the benchmark bounds appears in Appendix A on printed page Sixteen.",
-        "revision": "1af1a96b9109b8d1c8974473f940bf8c471c3666",
-        "sha256": "22d30acac6d154b1ca698facf471946529027c97ca5d8d6adf751e210640ea3b"
+        "revision": "f042ef2552d80690799c5c3709f297fdaa30f4e0",
+        "sha256": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13"
       },
       "state": "preparing",
       "target_digest": "2db00b7f37c271af2d31b71651f6f41c87b8c5e49409c42c00df49b7e0334898"
