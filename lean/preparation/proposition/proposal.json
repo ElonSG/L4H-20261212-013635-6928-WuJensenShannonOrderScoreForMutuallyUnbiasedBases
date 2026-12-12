@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "hold for every integer $d\\ge 3$ and every pair of mutually unbiased bases as above?",
+      "id": "dimension-and-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 3 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d\\ge 3$ be an integer and let $(u_a)_{a=1}^d$ and $(v_b)_{b=1}^d$ be any two orthonormal bases of $\\mathbb{C}^d$ with $|\\langle u_a,v_b\\rangle|^2=1/d$ for every $a,b$.",
+      "id": "mutually-unbiased-bases",
+      "lean_fragment": "∀ (u v : Fin d → Fin d → ℂ),\n      isOrthonormal u → isOrthonormal v →\n      (∀ a b : Fin d, Complex.normSq (inner (u a) (v b)) = overlap) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is Hermitian and positive semidefinite with $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "density-matrices",
+      "lean_fragment": "let expectation (rho : Fin d → Fin d → ℂ) (x : Fin d → ℂ) : ℂ :=\n      Finset.univ.sum (fun i : Fin d =>\n        Finset.univ.sum (fun j : Fin d => star (x i) * rho i j * x j))\n    let isDensity (rho : Fin d → Fin d → ℂ) : Prop :=\n      (∀ i j : Fin d, rho i j = star (rho j i)) ∧\n      Finset.univ.sum (fun i : Fin d => rho i i) = 1 ∧\n      (∀ x : Fin d → ℂ, 0 ≤ (expectation rho x).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the same input $\\rho$ in both orders, label each outcome pair $(a,b)$ by its measurement. Mutual unbiasedness gives the two joint records\n\n$$\np_{AB}^{\\rho}(a,b)=\\operatorname{Tr}(\\rho P_a Q_b P_a)=\\frac{\\langle u_a,\\rho u_a\\rangle}{d},\n\\qquad\np_{BA}^{\\rho}(a,b)=\\operatorname{Tr}(\\rho Q_b P_a Q_b)=\\frac{\\langle v_b,\\rho v_b\\rangle}{d}.\n$$",
+      "id": "aligned-lueders-records",
+      "lean_fragment": "let forward (a _b : Fin d) : ℝ := (expectation rho (u a)).re / (d : ℝ)\n        let reverse (_a b : Fin d) : ℝ := (expectation rho (v b)).re / (d : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a joint distribution $p$ on the outcome pairs, let $H(p)=-\\sum_{a,b}p(a,b)\\log_2 p(a,b)$ be its Shannon entropy in bits, with $0\\log_2 0=0$.",
+      "id": "shannon-entropy",
+      "lean_fragment": "let entropyTerm (x : ℝ) : ℝ := -(x * Real.log x) / Real.log 2\n    let binaryEntropy (x : ℝ) : ℝ := entropyTerm x + entropyTerm (1 - x)\n    let entropy (record : Fin d → Fin d → ℝ) : ℝ :=\n      Finset.univ.sum (fun a : Fin d =>\n        Finset.univ.sum (fun b : Fin d => entropyTerm (record a b)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Jensen–Shannon order score is\n\n$$\nJ(A,B)=\\max_{\\rho}\\left[\nH\\!\\left(\\frac{p_{AB}^{\\rho}+p_{BA}^{\\rho}}{2}\\right)\n-\\frac{H(p_{AB}^{\\rho})+H(p_{BA}^{\\rho})}{2}\n\\right],\n$$\n\nwhere the maximum is over all density matrices on $\\mathbb{C}^d$.",
+      "id": "jensen-shannon-maximum",
+      "lean_fragment": "let orderScore (rho : Fin d → Fin d → ℂ) : ℝ :=\n        let forward (a _b : Fin d) : ℝ := (expectation rho (u a)).re / (d : ℝ)\n        let reverse (_a b : Fin d) : ℝ := (expectation rho (v b)).re / (d : ℝ)\n        entropy (fun a b => (forward a b + reverse a b) / 2) -\n          (entropy forward + entropy reverse) / 2\n      IsGreatest {s : ℝ | ∃ rho : Fin d → Fin d → ℂ, isDensity rho ∧ orderScore rho = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $h(x)=-x\\log_2 x-(1-x)\\log_2(1-x)$ for $0\\le x\\le 1$ and $\\varphi(x)=h\\!\\left(\\frac{1+x}{2}\\right)-\\frac{h(x)}{2}$.",
+      "id": "binary-entropy-benchmark",
+      "lean_fragment": "let binaryEntropy (x : ℝ) : ℝ := entropyTerm x + entropyTerm (1 - x)\n    let entropy (record : Fin d → Fin d → ℝ) : ℝ :=\n      Finset.univ.sum (fun a : Fin d =>\n        Finset.univ.sum (fun b : Fin d => entropyTerm (record a b)))\n    let overlap : ℝ := 1 / (d : ℝ)\n    let benchmark : ℝ := binaryEntropy ((1 + overlap) / 2) - binaryEntropy overlap / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n\n$$\nJ(A,B)=\\varphi(1/d)\n$$\n\nhold for every integer $d\\ge 3$ and every pair of mutually unbiased bases as above?",
+      "id": "universally-optimal-benchmark",
+      "lean_fragment": "IsGreatest {s : ℝ | ∃ rho : Fin d → Fin d → ℂ, isDensity rho ∧ orderScore rho = s}\n        benchmark",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f042ef2552d80690799c5c3709f297fdaa30f4e0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the two Lüders records through their basis marginals on a shared outcome alphabet. It asks whether the benchmark from the binary entropy formula is an attained maximum of the divergence in bits over all density matrices.",
+      "credit": "Shengjun Wu proposed the equality in the first version of his preprint. He proved that a basis vector attains the candidate value, obtained a strict upper bound and proved equality in dimension two. He reported eight-digit numerical agreement for Fourier pairs in dimensions three through five.",
+      "motivation": "The full outcome record can reveal information about a fair random choice of measurement order. Wu asks whether the optimal amount for any pair of mutually unbiased bases in dimension at least three equals the specific value determined by the dimension and attained by a basis vector.",
+      "statement": "For a joint distribution $p$ on the outcome pairs, let $H(p)=-\\sum_{a,b}p(a,b)\\log_2 p(a,b)$ be its Shannon entropy in bits, with $0\\log_2 0=0$. The Jensen–Shannon order score is\n\n$$\nJ(A,B)=\\max_{\\rho}\\left[\nH\\!\\left(\\frac{p_{AB}^{\\rho}+p_{BA}^{\\rho}}{2}\\right)\n-\\frac{H(p_{AB}^{\\rho})+H(p_{BA}^{\\rho})}{2}\n\\right],\n$$\n\nwhere the maximum is over all density matrices on $\\mathbb{C}^d$. Put $h(x)=-x\\log_2 x-(1-x)\\log_2(1-x)$ for $0\\le x\\le 1$ and $\\varphi(x)=h\\!\\left(\\frac{1+x}{2}\\right)-\\frac{h(x)}{2}$. Does\n\n$$\nJ(A,B)=\\varphi(1/d)\n$$\n\nhold for every integer $d\\ge 3$ and every pair of mutually unbiased bases as above?",
+      "title": "Wu’s conjecture on the Jensen–Shannon order score of mutually unbiased bases"
+    },
+    "zh": {
+      "contribution": "Lean 命题以基测量的边缘概率表示同一结果空间上的两种吕德斯顺序记录。它询问对所有密度矩阵取最大值时，以比特计的散度是否达到由二元熵定义的候选值。",
+      "credit": "Shengjun Wu 在预印本第一版中提出取等猜想。他证明基向量输入达到候选值，给出严格上界并证明二维取等，还报告三至五维傅里叶基对的数值结果与候选值符合至八位数字。",
+      "motivation": "完整测量记录可以揭示公平随机选择的测量顺序。吴询问对于维数至少为三的任意一对互无偏基，记录所能揭示的最大信息量是否等于由维数确定且可由基向量达到的候选值。",
+      "statement": "对结果对上的联合分布 $p$，令 $H(p)=-\\sum_{a,b}p(a,b)\\log_2 p(a,b)$ 为以比特计的香农熵，约定 $0\\log_2 0=0$。Jensen–Shannon 顺序评分为\n\n$$\nJ(A,B)=\\max_{\\rho}\\left[\nH\\!\\left(\\frac{p_{AB}^{\\rho}+p_{BA}^{\\rho}}{2}\\right)\n-\\frac{H(p_{AB}^{\\rho})+H(p_{BA}^{\\rho})}{2}\n\\right],\n$$\n\n其中最大值在 $\\mathbb{C}^d$ 上的所有密度矩阵中取。对 $0\\le x\\le 1$，定义 $h(x)=-x\\log_2 x-(1-x)\\log_2(1-x)$ 和 $\\varphi(x)=h\\!\\left(\\frac{1+x}{2}\\right)-\\frac{h(x)}{2}$。对于每个整数 $d\\ge 3$ 和上述每一对互无偏基，是否都有\n\n$$\nJ(A,B)=\\varphi(1/d)?\n$$",
+      "title": "吴的互无偏基 Jensen–Shannon 顺序评分取等猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013635-6928-WuJensenShannonOrderScoreForMutuallyUnbiasedBases",
+  "review_scope": {
+    "boundary_cases": "Dimension three is included and the known equality in dimension two sits outside the guard. The entropy conventions cover zero-probability entries in either record.",
+    "correspondence": {
+      "conclusion": "For every such basis pair the maximum Jensen–Shannon divergence equals the binary entropy benchmark evaluated at the reciprocal of the dimension.",
+      "correspondence": "The two outcome-indexed expectations divided by the dimension are the reduced Lüders records of the paper. IsGreatest expresses an attained maximum via membership and an upper bound.",
+      "definitions": "Definition One gives the Jensen–Shannon divergence in bits for the two full Lüders records. Theorem Three supplies the binary entropy benchmark and its mutually unbiased rank-one specialization.",
+      "hypotheses": "Each natural dimension at least three and each pair of complex orthonormal bases of that dimension must be tested under the universal squared-overlap assumption. Each input is a trace-one Hermitian positive semidefinite matrix shared across orders.",
+      "reviewer": "site-review-Answxtu86fzI5rzM9GldReoKopBA0QJ3okNfMftC1fo",
+      "scope": "The proof obligation is the independent equality conjecture. Theorem Three and Appendix A supply benchmark attainment and a weaker upper bound in general, plus qubit equality.",
+      "source_statement": "Shengjun Wu’s first preprint version states the conjecture just before Remark One in the second section, subsection D, on printed page six and restates its dimension range in the eighth section on page fifteen."
+    },
+    "dependencies": "The target imports Mathlib for complex numbers, finite sums, real logarithms and greatest elements. Definition One, Equation Eight and the Appendix A argument identify the mathematical correspondence.",
+    "domains": "Dimensions are natural numbers subject to the lower bound, basis and matrix indices range over the same finite type, vector entries are complex and entropy values are real.",
+    "nonvacuity": "A Fourier basis paired with the standard basis satisfies the hypotheses in each admissible dimension. Each admissible pair has basis-vector density states attaining the proposed score by Appendix A.",
+    "preparer": "site-publication-f042ef2552d80690799c5c3709f297fdaa30f4e0",
+    "reviewer": "site-review-Answxtu86fzI5rzM9GldReoKopBA0QJ3okNfMftC1fo",
+    "source_sha256": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13",
+    "target_digest": "2db00b7f37c271af2d31b71651f6f41c87b8c5e49409c42c00df49b7e0334898"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shengjun Wu"
+    ],
+    "locator": "Section Two, subsection D, paragraph before Remark One on printed page Six, conjecturing equality on the left of Equation Eight. Theorem Three, part A, states the bound on printed page Five. Section Eight, closing discussion of open problems on printed page Fifteen, specifying dimension at least three.",
+    "path": "README.md",
+    "prior_credit": "Wu proved the lower bound using an eigenstate, gave a strict upper bound, and established equality in dimension two. He reported numerical agreement to eight digits for Fourier pairs in dimensions three, four, and five. The proof of the benchmark bounds appears in Appendix A on printed page Sixteen.",
+    "revision": "f042ef2552d80690799c5c3709f297fdaa30f4e0",
+    "sha256": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13"
+  },
+  "source_digest": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13",
+  "sources": {
+    "README.md": {
+      "sha256": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 3 ≤ d →\n    let inner (x y : Fin d → ℂ) : ℂ :=\n      Finset.univ.sum (fun k : Fin d => star (x k) * y k)\n    let isOrthonormal (basis : Fin d → Fin d → ℂ) : Prop :=\n      ∀ i j : Fin d, inner (basis i) (basis j) = (if i = j then 1 else 0)\n    let expectation (rho : Fin d → Fin d → ℂ) (x : Fin d → ℂ) : ℂ :=\n      Finset.univ.sum (fun i : Fin d =>\n        Finset.univ.sum (fun j : Fin d => star (x i) * rho i j * x j))\n    let isDensity (rho : Fin d → Fin d → ℂ) : Prop :=\n      (∀ i j : Fin d, rho i j = star (rho j i)) ∧\n      Finset.univ.sum (fun i : Fin d => rho i i) = 1 ∧\n      (∀ x : Fin d → ℂ, 0 ≤ (expectation rho x).re)\n    let entropyTerm (x : ℝ) : ℝ := -(x * Real.log x) / Real.log 2\n    let binaryEntropy (x : ℝ) : ℝ := entropyTerm x + entropyTerm (1 - x)\n    let entropy (record : Fin d → Fin d → ℝ) : ℝ :=\n      Finset.univ.sum (fun a : Fin d =>\n        Finset.univ.sum (fun b : Fin d => entropyTerm (record a b)))\n    let overlap : ℝ := 1 / (d : ℝ)\n    let benchmark : ℝ := binaryEntropy ((1 + overlap) / 2) - binaryEntropy overlap / 2\n    ∀ (u v : Fin d → Fin d → ℂ),\n      isOrthonormal u → isOrthonormal v →\n      (∀ a b : Fin d, Complex.normSq (inner (u a) (v b)) = overlap) →\n      let orderScore (rho : Fin d → Fin d → ℂ) : ℝ :=\n        let forward (a _b : Fin d) : ℝ := (expectation rho (u a)).re / (d : ℝ)\n        let reverse (_a b : Fin d) : ℝ := (expectation rho (v b)).re / (d : ℝ)\n        entropy (fun a b => (forward a b + reverse a b) / 2) -\n          (entropy forward + entropy reverse) / 2\n      IsGreatest {s : ℝ | ∃ rho : Fin d → Fin d → ℂ, isDensity rho ∧ orderScore rho = s}\n        benchmark\n",
+    "state": "preparing",
+    "target_digest": "2db00b7f37c271af2d31b71651f6f41c87b8c5e49409c42c00df49b7e0334898"
+  },
+  "target_id": "proposition"
+}

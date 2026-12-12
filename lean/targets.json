@@ -24,6 +24,30 @@
           "value": "这个猜想询问任意一对互无偏基的顺序评分是否仅由维数决定，以及基向量输入是否总能达到关于测量顺序的最大信息量。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension three is included and the known equality in dimension two sits outside the guard. The entropy conventions cover zero-probability entries in either record.",
+        "correspondence": {
+          "conclusion": "For every such basis pair the maximum Jensen–Shannon divergence equals the binary entropy benchmark evaluated at the reciprocal of the dimension.",
+          "correspondence": "The two outcome-indexed expectations divided by the dimension are the reduced Lüders records of the paper. IsGreatest expresses an attained maximum via membership and an upper bound.",
+          "definitions": "Definition One gives the Jensen–Shannon divergence in bits for the two full Lüders records. Theorem Three supplies the binary entropy benchmark and its mutually unbiased rank-one specialization.",
+          "hypotheses": "Each natural dimension at least three and each pair of complex orthonormal bases of that dimension must be tested under the universal squared-overlap assumption. Each input is a trace-one Hermitian positive semidefinite matrix shared across orders.",
+          "reviewer": "site-review-Answxtu86fzI5rzM9GldReoKopBA0QJ3okNfMftC1fo",
+          "scope": "The proof obligation is the independent equality conjecture. Theorem Three and Appendix A supply benchmark attainment and a weaker upper bound in general, plus qubit equality.",
+          "source_statement": "Shengjun Wu’s first preprint version states the conjecture just before Remark One in the second section, subsection D, on printed page six and restates its dimension range in the eighth section on page fifteen."
+        },
+        "dependencies": "The target imports Mathlib for complex numbers, finite sums, real logarithms and greatest elements. Definition One, Equation Eight and the Appendix A argument identify the mathematical correspondence.",
+        "domains": "Dimensions are natural numbers subject to the lower bound, basis and matrix indices range over the same finite type, vector entries are complex and entropy values are real.",
+        "evidence": {
+          "audit_sha256": "8a4cff2ca04236c03083dd160ee39a6283ab613d1614f0f5b211805a9ef50f91",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c48cf258b2ffc9e3a13daa47f58beb8a14bcb69c98e5cb065f2409413350a2b"
+        },
+        "nonvacuity": "A Fourier basis paired with the standard basis satisfies the hypotheses in each admissible dimension. Each admissible pair has basis-vector density states attaining the proposed score by Appendix A.",
+        "preparer": "site-publication-f042ef2552d80690799c5c3709f297fdaa30f4e0",
+        "reviewer": "site-review-Answxtu86fzI5rzM9GldReoKopBA0QJ3okNfMftC1fo",
+        "source_sha256": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13",
+        "target_digest": "2db00b7f37c271af2d31b71651f6f41c87b8c5e49409c42c00df49b7e0334898"
+      },
       "source": {
         "authors": [
           "Shengjun Wu"
@@ -34,7 +58,7 @@
         "revision": "f042ef2552d80690799c5c3709f297fdaa30f4e0",
         "sha256": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2db00b7f37c271af2d31b71651f6f41c87b8c5e49409c42c00df49b7e0334898"
     }
   }

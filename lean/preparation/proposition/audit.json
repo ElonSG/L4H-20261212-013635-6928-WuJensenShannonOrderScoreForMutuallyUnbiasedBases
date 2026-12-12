@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included. Theorem Three already gives the dimension two equality.",
+      "clause": "dimension-and-scope",
+      "conclusion": "The conjectured equality is required separately in every dimension in the stated range.",
+      "definitions": "The Lean natural dimension and its lower bound give exactly the requested integer dimensions.",
+      "dependencies": "The dimension guard provides the nonzero real denominator used in both order records and the benchmark.",
+      "hypotheses": "The minimum dimension is three, and each admissible dimension still requires a mutually unbiased pair.",
+      "nonvacuity": "Each dimension in range admits the standard and discrete Fourier orthonormal bases as a mutually unbiased pair.",
+      "quantifiers": "The dimension is universally quantified before any basis or input is chosen.",
+      "scope_and_credit": "Wu states the equality conjecture on printed page six and identifies its unresolved dimensions on printed page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean uses zero-based finite index types for vectors and outcomes. Relabeling the one-based indices preserves the sums and universal conditions.",
+      "clause": "mutually-unbiased-bases",
+      "conclusion": "The equality is required for every such pair, including any pair besides the Fourier examples in the paper.",
+      "definitions": "The inner product conjugates the first vector. A family of dimension-many orthonormal vectors in the same finite dimension spans the space.",
+      "dependencies": "Complex squared norm implements squared modulus, and the common dimension determines the shared overlap.",
+      "hypotheses": "Both families must be orthonormal and their cross inner products must have squared modulus equal to the reciprocal of the dimension for all labels.",
+      "nonvacuity": "The computational and Fourier bases satisfy the displayed cross-overlap condition in each dimension covered by the target.",
+      "quantifiers": "Both families range over all indexed complex vector families, with orthonormality and overlap imposed on each admissible pair.",
+      "scope_and_credit": "Wu’s rank-one specialization of Theorem Three in the second section, subsection D, is the source for these basis conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes rank-one projectors and mixed states, including states with zero measurement probabilities.",
+      "clause": "density-matrices",
+      "conclusion": "These conditions define exactly the common input states for which a score is admitted into the attainable set.",
+      "definitions": "The nested sum is the Hermitian quadratic form, and the diagonal sum is the matrix trace.",
+      "dependencies": "Hermiticity makes each quadratic form real, so its real part expresses the semidefinite condition and the outcome expectation.",
+      "hypotheses": "The target requires conjugate-symmetric entries, trace one and a nonnegative quadratic form on every complex vector.",
+      "nonvacuity": "A projector onto any vector of either admissible orthonormal basis is a density matrix, as is the normalized identity.",
+      "quantifiers": "The score set ranges over every complex matrix on the fixed finite-dimensional coordinate space that satisfies the density predicate.",
+      "scope_and_credit": "The common input state and the optimization over inputs come from Wu’s Definition One and the order-record paragraph preceding it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each record sums to one by trace normalization and orthonormality. Both records permit zero-probability entries.",
+      "clause": "aligned-lueders-records",
+      "conclusion": "The forward record uses the first basis at outcome a, and the reverse record uses the second basis at outcome b, on the same ordered pair of labels.",
+      "definitions": "A rank-one projector sandwiches the other projector into the first projector multiplied by the squared cross overlap.",
+      "dependencies": "Cyclicity of the trace and the rank-one projector identity reduce the paper’s sequential probabilities to the expectations divided by the dimension.",
+      "hypotheses": "For mutually unbiased bases the squared modulus of every cross inner product is the reciprocal of the dimension. The Lüders update fixes the projector ordering in each record.",
+      "nonvacuity": "An input that is a vector of the first basis gives a forward record supported on one row and a reverse record uniform over the entire outcome alphabet.",
+      "quantifiers": "For every input matrix and all pairs of outcome indices, the same matrix is evaluated against the two bases.",
+      "scope_and_credit": "The aligned records are from the second section, subsection A, and their mutually unbiased reduction is stated on page five and in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the factor of zero makes the totalized Lean logarithm term contribute zero, agreeing with the continuous entropy convention.",
+      "clause": "shannon-entropy",
+      "conclusion": "The resulting function computes the Shannon entropy in bits of each distribution that enters the score.",
+      "definitions": "The real logarithm divided by the logarithm of two gives base-two entropy. The leading minus sign gives the Shannon convention.",
+      "dependencies": "The finite sums and the real logarithm are supplied by Mathlib. No additional distribution data are needed for a fixed state and basis pair.",
+      "hypotheses": "The matrices and basis assumptions make both records and their pointwise average probability distributions.",
+      "nonvacuity": "Basis-vector inputs can produce zero cells, so the zero convention applies to examples within the required domain.",
+      "quantifiers": "Joint entropy sums one contribution for each ordered pair of outcomes in the finite product alphabet.",
+      "scope_and_credit": "Wu’s Definition One specifies Shannon entropy in bits for the Jensen–Shannon divergence of the full records.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximization includes pure and mixed states and is evaluated using zero-probability conventions on each record.",
+      "clause": "jensen-shannon-maximum",
+      "conclusion": "IsGreatest requires a density matrix that attains the benchmark for the fixed pair and an upper bound by that benchmark on every attainable score.",
+      "definitions": "The pointwise half-sum feeds the first entropy and the mean of the individual entropies is subtracted.",
+      "dependencies": "The pointwise records and finite Shannon entropy definitions feed the score. The target needs neither an optimizer as input nor an extra purity restriction.",
+      "hypotheses": "The two Lüders records use the same state and the same finite outcome alphabet, as required for this divergence.",
+      "nonvacuity": "The admissible density set contains the normalized identity and the basis-vector projectors, so the attainable set is inhabited.",
+      "quantifiers": "For a fixed dimension and basis pair the set includes the score of every admissible shared density matrix.",
+      "scope_and_credit": "The maximum over states is Wu’s Definition One. The later result about pure maximizing states is supplementary to this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary entropy terms also define both endpoints by the same zero convention. The target substitutes only arguments strictly inside the unit interval.",
+      "clause": "binary-entropy-benchmark",
+      "conclusion": "The benchmark has exactly the value of the left-hand side of Wu’s inequality Eight.",
+      "definitions": "The binary entropy has contributions from a probability and its complement. The benchmark subtracts half of that entropy from the entropy at its average with one.",
+      "dependencies": "The benchmark uses the same base-two entropy terms as the records, the real cast of the dimension and ordinary real division.",
+      "hypotheses": "The dimension guard places the reciprocal of the dimension and its average with one inside the real unit interval.",
+      "nonvacuity": "Wu evaluates the score of a basis-vector input at the benchmark for each mutually unbiased pair.",
+      "quantifiers": "The binary entropy formula is applied to real probabilities, and the benchmark is determined for each admissible dimension.",
+      "scope_and_credit": "Wu defines the benchmark in Equation Eight in the second section, subsection D, on printed page five, and computes its attainment by a basis vector in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The known two-dimensional equality is outside the target. The checks in three, four and five dimensions apply only to Fourier pairs and were numerical.",
+      "clause": "universally-optimal-benchmark",
+      "conclusion": "The frozen proposition asserts positive equality with the reciprocal-dimension benchmark, including its attainment and its optimality.",
+      "definitions": "IsGreatest is the conjunction of belonging to the attainable set and being an upper bound for that set.",
+      "dependencies": "The attainable set uses the full density matrix domain and the two reduced Lüders records. The open direction is the upper bound by the candidate on every attainable score.",
+      "hypotheses": "The order score being bounded is the Jensen–Shannon score of two rank-one Lüders measurements in mutually unbiased bases.",
+      "nonvacuity": "The paper supplies a basis-vector witness attaining the proposed value, which addresses membership for each pair.",
+      "quantifiers": "For each admitted dimension and each admitted pair, one state must attain the benchmark and every admissible state must score at most that value.",
+      "scope_and_credit": "Shengjun Wu proposes equality on printed page six. Appendix A credits him with the benchmark witness and preliminary bounds for the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c48cf258b2ffc9e3a13daa47f58beb8a14bcb69c98e5cb065f2409413350a2b",
+  "repository": "lean4human/L4H-20261212-013635-6928-WuJensenShannonOrderScoreForMutuallyUnbiasedBases",
+  "reviewer_operation": "site-review-Answxtu86fzI5rzM9GldReoKopBA0QJ3okNfMftC1fo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Wu states the conjecture in the second section, subsection D, before Remark One on printed page six and specifies the dimension range on printed page fifteen. The frozen manuscript includes the shared input, the full pair of aligned Lüders records, the divergence in bits and the reciprocal-dimension benchmark. The Lean target retains all admitted basis pairs and the full density matrix domain. Attainment and the universal upper bound together express the exact equality. Theorem Three and Appendix A supply attainment, the wider strict upper bound, and the separate dimension two equality.",
+  "source_digest": "aae042e2c7f74a73900ea7fd54c8004ff1c401e5d10d6b02bc4cc76d00b0fe13",
+  "target_id": "proposition"
+}
