@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013635-6928-WuJensenShannonOrderScoreForMutuallyUnbiasedBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a joint distribution $p$ on the outcome pairs, let $H(p)=-\\sum_{a,b}p(a,b)\\log_2 p(a,b)$ be its Shannon entropy in bits, with $0\\log_2 0=0$. The Jensen–Shannon order score is\n\n$$\nJ(A,B)=\\max_{\\rho}\\left[\nH\\!\\left(\\frac{p_{AB}^{\\rho}+p_{BA}^{\\rho}}{2}\\right)\n-\\frac{H(p_{AB}^{\\rho})+H(p_{BA}^{\\rho})}{2}\n\\right],\n$$\n\nwhere the maximum is over all density matrices on $\\mathbb{C}^d$. Put $h(x)=-x\\log_2 x-(1-x)\\log_2(1-x)$ for $0\\le x\\le 1$ and $\\varphi(x)=h\\!\\left(\\frac{1+x}{2}\\right)-\\frac{h(x)}{2}$. Does\n\n$$\nJ(A,B)=\\varphi(1/d)\n$$\n\nhold for every integer $d\\ge 3$ and every pair of mutually unbiased bases as above?",
+          "title": "Wu’s conjecture on the Jensen–Shannon order score of mutually unbiased bases",
+          "value": "This conjecture asks whether the order score of every mutually unbiased pair is determined by the dimension, and whether an input basis vector always attains the maximum amount of information about the measurement order."
+        },
+        "zh": {
+          "statement": "对结果对上的联合分布 $p$，令 $H(p)=-\\sum_{a,b}p(a,b)\\log_2 p(a,b)$ 为以比特计的香农熵，约定 $0\\log_2 0=0$。Jensen–Shannon 顺序评分为\n\n$$\nJ(A,B)=\\max_{\\rho}\\left[\nH\\!\\left(\\frac{p_{AB}^{\\rho}+p_{BA}^{\\rho}}{2}\\right)\n-\\frac{H(p_{AB}^{\\rho})+H(p_{BA}^{\\rho})}{2}\n\\right],\n$$\n\n其中最大值在 $\\mathbb{C}^d$ 上的所有密度矩阵中取。对 $0\\le x\\le 1$，定义 $h(x)=-x\\log_2 x-(1-x)\\log_2(1-x)$ 和 $\\varphi(x)=h\\!\\left(\\frac{1+x}{2}\\right)-\\frac{h(x)}{2}$。对于每个整数 $d\\ge 3$ 和上述每一对互无偏基，是否都有\n\n$$\nJ(A,B)=\\varphi(1/d)?\n$$",
+          "title": "吴的互无偏基 Jensen–Shannon 顺序评分取等猜想",
+          "value": "这个猜想询问任意一对互无偏基的顺序评分是否仅由维数决定，以及基向量输入是否总能达到关于测量顺序的最大信息量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shengjun Wu"
+        ],
+        "locator": "Section Three, subsection A, paragraph before Remark One on printed page Six, conjecturing equality on the left of Equation Eight. Theorem Three, part A, states the bound on printed page Five. Section Eight, closing discussion of open problems on printed page Fifteen, specifying dimension at least three.",
+        "path": "README.md",
+        "prior_credit": "Wu proved the lower bound using an eigenstate, gave a strict upper bound, and established equality in dimension two. He reported numerical agreement to eight digits for Fourier pairs in dimensions three, four, and five. The proof of the benchmark bounds appears in Appendix A on printed page Sixteen.",
+        "revision": "1af1a96b9109b8d1c8974473f940bf8c471c3666",
+        "sha256": "22d30acac6d154b1ca698facf471946529027c97ca5d8d6adf751e210640ea3b"
+      },
+      "state": "preparing",
+      "target_digest": "2db00b7f37c271af2d31b71651f6f41c87b8c5e49409c42c00df49b7e0334898"
+    }
+  }
 }
